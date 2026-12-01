@@ -1,14 +1,22 @@
 baseURL = "https://devruz.me/"
 languageCode = "en-us"
-title = "Behruz"
+title = "Behruz Rahmatjonov (devruz)"
 
 # No tags/categories pages for now
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-  name = "Behruz"
+  # Shown after your name in the browser tab and in Google results
+  tagline = "Java & Spring Boot backend developer"
+  # Google Search Console verification code: paste only the content="..." value here
+  googleVerification = "lwn9VCWIcmrNKcRwhwbl6I1_ZWIdJazZsEuDiXWHSEk"
+  name = "Behruz Rahmatjonov"
   initial = "B"
-  about = "Java backend developer in training. I build things, lift heavy and cook on weekends."
+  about = "Java and Spring Boot backend developer in training, studying at Inha University in Tashkent. I build things, lift heavy and cook on weekends."
+  # Topics you work with: Google reads these as "this person knows about…"
+  skills = ["Java", "Spring Boot", "Spring", "Backend development", "REST APIs", "Software engineering"]
+  # Your university, shown to Google as your school
+  school = "Inha University in Tashkent"
   # Put your photo in static/images/ and write its path here, e.g. "/images/me.jpg"
   photo = "/images/me.jpg"
   # Put your resume PDF in static/ and write its path here, e.g. "/resume.pdf"

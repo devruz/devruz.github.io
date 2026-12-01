@@ -3,8 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.about }}{{ end }}">
+  {{ $title := cond .IsHome (printf "%s · %s" site.Title site.Params.tagline) (printf "%s · %s" .Title site.Title) }}
+  {{ $desc := .Description | default site.Params.about }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with site.Params.googleVerification }}<meta name="google-site-verification" content="{{ . }}">{{ end }}
+
+  {{/* How the page looks when shared on Telegram, LinkedIn, etc. */}}
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with site.Params.photo }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+
+  {{/* Tells Google who this site is about and links your profiles, so a search for "devruz" can find it */}}
+  {{ if .IsHome }}
+    {{ $same := slice }}
+    {{ range site.Params.links }}{{ with .url }}{{ $same = $same | append . }}{{ end }}{{ end }}
+    {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.name "alternateName" "devruz" "url" site.BaseURL "jobTitle" site.Params.tagline "description" site.Params.about "sameAs" $same }}
+    {{ with site.Params.skills }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end }}
+    {{ with site.Params.school }}{{ $person = merge $person (dict "affiliation" (dict "@type" "CollegeOrUniversity" "name" .)) }}{{ end }}
+    {{ with site.Params.photo }}{{ $person = merge $person (dict "image" (. | absURL)) }}{{ end }}
+    <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+  {{ end }}
   {{/* Apply the saved theme before the page paints, so night mode doesn't flash white */}}
   <script>
     try { if (localStorage.getItem("theme") === "night") document.documentElement.classList.add("night"); } catch (e) {}
