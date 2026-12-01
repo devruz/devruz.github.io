@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="page">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with .Pages.ByDate.Reverse }}
+    <ul class="list">
+      {{ range . }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          <small>{{ .Date | time.Format "Jan 2, 2006" }}{{ with .Params.note }} · {{ . }}{{ end }}</small>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="muted">Coming soon.</p>
+  {{ end }}
+</div>
+{{ end }}

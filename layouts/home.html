@@ -1,0 +1,39 @@
+{{ define "main" }}
+<div class="grid">
+  <section class="card" aria-label="About me">
+    {{ with site.Params.photo }}
+      <img class="avatar" src="{{ . | relURL }}" alt="Photo of {{ site.Params.name }}">
+    {{ else }}
+      <div class="avatar" aria-hidden="true">{{ site.Params.initial }}</div>
+    {{ end }}
+    <h1 class="name">{{ site.Params.name }}</h1>
+    <p>{{ site.Params.about }}</p>
+    <div class="links">
+      {{ range site.Params.links }}
+        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+      {{ end }}
+    </div>
+    {{ with site.Params.resume }}
+      <a class="btn" href="{{ . | relURL }}" download>Download resume</a>
+    {{ end }}
+  </section>
+
+  <section class="side" aria-label="Latest">
+    <h2 class="label">Latest</h2>
+    {{ $pages := first 4 site.RegularPages.ByDate.Reverse }}
+    {{ if $pages }}
+      <div class="tiles">
+        {{ range $pages }}
+          <a class="tile" href="{{ .RelPermalink }}">
+            <b>{{ (site.GetPage .Section).LinkTitle }}</b>
+            <span>{{ .Title }}</span>
+            <small>{{ with .Params.note }}{{ . }}{{ else }}{{ .ReadingTime }} min read{{ end }}</small>
+          </a>
+        {{ end }}
+      </div>
+    {{ else }}
+      <p class="muted">Nothing here yet.</p>
+    {{ end }}
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,75 @@
+baseURL = "https://devruz.me/"
+languageCode = "en-us"
+title = "Behruz"
+
+# No tags/categories pages for now
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  name = "Behruz"
+  initial = "B"
+  about = "Java backend developer in training. I build things, lift heavy and cook on weekends."
+  # Put your photo in static/images/ and write its path here, e.g. "/images/me.jpg"
+  photo = ""
+  # Put your resume PDF in static/ and write its path here, e.g. "/resume.pdf"
+  # The "Download resume" button appears once this is filled in.
+  resume = ""
+
+  # Profile links on the home page. A link is hidden while its url is empty.
+  [[params.links]]
+    name = "GitHub"
+    url = "https://github.com/devruz"
+  [[params.links]]
+    name = "LinkedIn"
+    url = ""
+  [[params.links]]
+    name = "Telegram"
+    url = ""
+  [[params.links]]
+    name = "LeetCode"
+    url = ""
+  [[params.links]]
+    name = "YouTube"
+    url = ""
+
+# Top menu (order = weight)
+[menus]
+  [[menus.main]]
+    name = "SWE"
+    pageRef = "/swe"
+    weight = 10
+  [[menus.main]]
+    name = "Study"
+    pageRef = "/study"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "Gallery"
+    pageRef = "/gallery"
+    weight = 40
+  [[menus.main]]
+    name = "Cooking"
+    pageRef = "/cooking"
+    weight = 50
+  [[menus.main]]
+    name = "Gym"
+    pageRef = "/gym"
+    weight = 60
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 70
+  [[menus.main]]
+    name = "Startups"
+    pageRef = "/startups"
+    weight = 80
+
+[markup.goldmark.renderer]
+  # Allows HTML inside Markdown (e.g. an embedded YouTube video)
+  unsafe = true
+
+[caches.images]
+  dir = ":cacheDir/images"
