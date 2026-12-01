@@ -119,7 +119,14 @@ main { flex: 1; }
 .list a { font-weight: 600; text-decoration: none; }
 .list small { color: var(--muted); }
 .prose { font-size: 1.05rem; line-height: 1.7; }
-.prose iframe { max-width: 100%; }
+/* Embeds (Notion, YouTube, ...) */
+.prose iframe { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+/* A page that embeds something (e.g. Notion notes) uses the full page width,
+   and the embed is almost as tall as the screen */
+.page:has(iframe) { max-width: none; }
+.prose iframe:not([src*="youtube"]) { width: 100%; height: 85vh; min-height: 600px; }
+/* YouTube keeps the video shape (16:9) */
+.prose iframe[src*="youtube"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .prose a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .prose pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
 .prose code { font-size: .9em; }
