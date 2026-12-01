@@ -36,7 +36,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[params.links]]
     name = "Telegram"
     icon = "fa-brands fa-telegram"
-    url = "https://t.me/faangholic"
+    url = "https://t.me/dev_ruz"
   [[params.links]]
     name = "LeetCode"
     icon = "icon-leetcode"   # from Simple Icons, styled in style.css
