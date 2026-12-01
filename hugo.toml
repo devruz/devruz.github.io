@@ -21,16 +21,16 @@ disableKinds = ["taxonomy", "term", "rss"]
     url = "https://github.com/devruz"
   [[params.links]]
     name = "LinkedIn"
-    url = ""
+    url = "https://linkedin.com/in/devruz"
   [[params.links]]
     name = "Telegram"
-    url = ""
+    url = "https://t.me/faangholic"
   [[params.links]]
     name = "LeetCode"
-    url = ""
+    url = "https://leetcode.com/devruz"
   [[params.links]]
     name = "YouTube"
-    url = ""
+    url = "https://www.youtube.com/@devruz"
 
 # Top menu (order = weight)
 [menus]
