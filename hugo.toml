@@ -16,20 +16,26 @@ disableKinds = ["taxonomy", "term", "rss"]
   resume = ""
 
   # Profile links on the home page. A link is hidden while its url is empty.
+  # icon = a Font Awesome class (find more at fontawesome.com/search?ic=free). Without an icon, the name is shown.
   [[params.links]]
     name = "GitHub"
+    icon = "fa-brands fa-github"
     url = "https://github.com/devruz"
   [[params.links]]
     name = "LinkedIn"
+    icon = "fa-brands fa-linkedin-in"
     url = "https://linkedin.com/in/devruz"
   [[params.links]]
     name = "Telegram"
+    icon = "fa-brands fa-telegram"
     url = "https://t.me/faangholic"
   [[params.links]]
     name = "LeetCode"
+    icon = "icon-leetcode"   # from Simple Icons, styled in style.css
     url = "https://leetcode.com/devruz"
   [[params.links]]
     name = "YouTube"
+    icon = "fa-brands fa-youtube"
     url = "https://www.youtube.com/@devruz"
 
 # Top menu (order = weight)

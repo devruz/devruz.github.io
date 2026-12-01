@@ -10,7 +10,13 @@
     <p>{{ site.Params.about }}</p>
     <div class="links">
       {{ range site.Params.links }}
-        {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+        {{ if .url }}
+          {{ if .icon }}
+            <a class="icon-link" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}" title="{{ .name }}"><i class="{{ .icon }}" aria-hidden="true"></i></a>
+          {{ else }}
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+          {{ end }}
+        {{ end }}
       {{ end }}
     </div>
     {{ with site.Params.resume }}

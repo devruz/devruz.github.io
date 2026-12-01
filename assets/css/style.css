@@ -76,6 +76,19 @@ main { flex: 1; }
 .card p { margin: 0; font-size: 1rem; }
 .links { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
 .links a { text-decoration: none; padding: .35rem .8rem; border-radius: 999px; background: var(--chip); color: var(--fg); }
+.links a.icon-link {
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  display: inline-grid; place-items: center; font-size: 1.25rem;
+  transition: background .15s, color .15s;
+}
+/* LeetCode isn't in Font Awesome's free set: its icon comes from Simple Icons,
+   used as a mask so it takes the text color (works in night mode and on hover) */
+.icon-leetcode {
+  display: inline-block; width: 1.1em; height: 1.1em; background: currentColor;
+  -webkit-mask: url(https://cdn.simpleicons.org/leetcode) center / contain no-repeat;
+  mask: url(https://cdn.simpleicons.org/leetcode) center / contain no-repeat;
+}
+.links a.icon-link:hover { background: var(--accent); color: var(--btn-fg); }
 .btn {
   align-self: flex-start; padding: .6rem 1.1rem; font-size: .95rem; font-weight: 600;
   border-radius: 6px; text-decoration: none; background: var(--accent); color: var(--btn-fg);
