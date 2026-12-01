@@ -10,7 +10,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   initial = "B"
   about = "Java backend developer in training. I build things, lift heavy and cook on weekends."
   # Put your photo in static/images/ and write its path here, e.g. "/images/me.jpg"
-  photo = ""
+  photo = "/images/me.jpg"
   # Put your resume PDF in static/ and write its path here, e.g. "/resume.pdf"
   # The "Download resume" button appears once this is filled in.
   resume = ""
