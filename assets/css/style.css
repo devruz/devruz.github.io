@@ -26,6 +26,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* Text grows with the screen: 16px on laptops, up to 20px on big monitors.
+   Sizes below use rem, so everything scales together. */
+html { font-size: clamp(16px, 0.6vw + 9px, 20px); }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -36,56 +39,62 @@ body {
 a { color: inherit; }
 img { max-width: 100%; height: auto; }
 
-.site { max-width: 1080px; margin: 0 auto; padding: 18px 22px 26px; }
+/* Wide layout that fills the screen, footer pinned to the bottom */
+.site {
+  max-width: 1440px; margin: 0 auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 4rem) 1.5rem;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; }
 
 /* Header */
 .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-.home { font-weight: 700; text-decoration: none; }
+.home { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
 .navright { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: 1rem; }
 .nav li a { text-decoration: none; }
 .nav li.active { font-weight: 600; border-bottom: 2px solid var(--accent); }
 .mode {
-  font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
-  padding: 5px 10px; border-radius: 999px;
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  padding: .4rem .9rem; border-radius: 999px;
   border: 1px solid var(--line); background: var(--chip); color: var(--fg);
 }
 .mode:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Home */
-.grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 22px; margin-top: 22px; }
-@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+.grid { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 2.5rem; margin-top: 3rem; align-items: start; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; margin-top: 1.5rem; } }
 .card {
-  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  display: flex; flex-direction: column; gap: 1rem; padding: 2rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
 }
 .avatar {
-  width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
-  display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; background: var(--avatar);
+  width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover;
+  display: grid; place-items: center; font-weight: 700; font-size: 3rem; background: var(--avatar);
 }
-.name { font-size: 1.3rem; font-weight: 700; margin: 0; }
-.card p { margin: 0; font-size: .88rem; }
-.links { display: flex; flex-wrap: wrap; gap: 8px; font-size: .78rem; }
-.links a { text-decoration: none; padding: 4px 9px; border-radius: 999px; background: var(--chip); color: var(--fg); }
+.name { font-size: 1.9rem; font-weight: 700; margin: 0; }
+.card p { margin: 0; font-size: 1rem; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
+.links a { text-decoration: none; padding: .35rem .8rem; border-radius: 999px; background: var(--chip); color: var(--fg); }
 .btn {
-  align-self: flex-start; padding: 8px 14px; font-size: .82rem; font-weight: 600;
+  align-self: flex-start; padding: .6rem 1.1rem; font-size: .95rem; font-weight: 600;
   border-radius: 6px; text-decoration: none; background: var(--accent); color: var(--btn-fg);
 }
-.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.label { margin: 0; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.label { margin: 0; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
 .tile {
-  padding: 14px; display: flex; flex-direction: column; gap: 4px;
-  border: 1px solid var(--line); border-radius: 10px; min-width: 0; text-decoration: none;
+  padding: 1.5rem; display: flex; flex-direction: column; gap: .4rem; min-height: 9rem;
+  border: 1px solid var(--line); border-radius: 12px; min-width: 0; text-decoration: none;
 }
 .tile:hover { background: var(--card); }
-.tile b { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-.tile span { font-size: .9rem; }
-.tile small { font-size: .75rem; }
+.tile b { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.tile span { font-size: 1.15rem; font-weight: 600; }
+.tile small { font-size: .85rem; margin-top: auto; color: var(--muted); }
 
 /* Section and post pages */
-.page { max-width: 720px; margin-top: 32px; }
-.page h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 8px; }
+.page { max-width: 52rem; margin-top: 3rem; }
+.page h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 0 8px; }
 .crumb { margin: 0 0 8px; font-size: .85rem; }
 .crumb a { text-decoration: none; }
 .meta, .muted { color: var(--muted); font-size: .85rem; }
@@ -93,10 +102,11 @@ img { max-width: 100%; height: auto; }
 .list li { display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
 .list a { font-weight: 600; text-decoration: none; }
 .list small { color: var(--muted); }
-.prose { font-size: 1rem; }
+.prose { font-size: 1.05rem; line-height: 1.7; }
+.prose iframe { max-width: 100%; }
 .prose a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .prose pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
 .prose code { font-size: .9em; }
 .prose img { border-radius: 8px; }
 
-.footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
