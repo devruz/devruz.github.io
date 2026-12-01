@@ -41,24 +41,27 @@ img { max-width: 100%; height: auto; }
 
 /* Wide layout that fills the screen, footer pinned to the bottom */
 .site {
-  max-width: 1440px; margin: 0 auto;
+  max-width: 1680px; margin: 0 auto;
   padding: 1.5rem clamp(1.25rem, 4vw, 4rem) 1.5rem;
   min-height: 100vh; display: flex; flex-direction: column;
 }
 main { flex: 1; }
 
 /* Header */
-.nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.nav {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem 1.5rem;
+}
 .home { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-.navright { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: 1rem; }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1.4rem; font-size: 1rem; }
 .nav li a { text-decoration: none; }
 .nav li.active { font-weight: 600; border-bottom: 2px solid var(--accent); }
 .mode {
-  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
-  padding: .4rem .9rem; border-radius: 999px;
+  width: 2.6rem; height: 2.6rem; padding: 0; display: inline-grid; place-items: center;
+  font-size: 1.1rem; cursor: pointer; border-radius: 50%;
   border: 1px solid var(--line); background: var(--chip); color: var(--fg);
+  transition: background .15s, color .15s;
 }
+.mode:hover { background: var(--accent); color: var(--btn-fg); border-color: var(--accent); }
 .mode:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Home */
@@ -123,3 +126,29 @@ main { flex: 1; }
 .prose img { border-radius: 8px; }
 
 .footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+
+/* Phones and small tablets */
+@media (max-width: 800px) {
+  /* Row 1: Home + mode button. Row 2: the menu, one line you can swipe sideways */
+  .nav { grid-template-columns: 1fr auto; }
+  .mode { grid-row: 1; grid-column: 2; }
+  .nav ul {
+    grid-row: 2; grid-column: 1 / -1;
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap;
+    gap: 1.25rem; font-size: .95rem;
+    margin: 0 calc(-1 * clamp(1.25rem, 4vw, 4rem)); padding: .25rem clamp(1.25rem, 4vw, 4rem) .5rem;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .nav ul::-webkit-scrollbar { display: none; }
+
+  /* Profile card: smaller and centered */
+  .card { padding: 1.5rem; align-items: center; text-align: center; }
+  .avatar { width: 7rem; height: 7rem; font-size: 2.5rem; }
+  .name { font-size: 1.5rem; }
+  .links { justify-content: center; }
+  .btn { align-self: center; }
+
+  .tile { min-height: 0; padding: 1.1rem 1.25rem; }
+  .page { margin-top: 1.75rem; }
+}

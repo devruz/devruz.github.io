@@ -45,6 +45,10 @@ disableKinds = ["taxonomy", "term", "rss"]
     name = "YouTube"
     icon = "fa-brands fa-youtube"
     url = "https://www.youtube.com/@devruz"
+  [[params.links]]
+    name = "Instagram"
+    icon = "fa-brands fa-instagram"
+    url = "https://www.instagram.com/dev.ruz/"
 
 # Top menu (order = weight)
 [menus]
