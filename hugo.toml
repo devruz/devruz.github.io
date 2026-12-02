@@ -50,39 +50,47 @@ disableKinds = ["taxonomy", "term", "rss"]
     icon = "fa-brands fa-instagram"
     url = "https://www.instagram.com/dev.ruz/"
 
-# Top menu (order = weight)
+# Top menu (order = weight). icon = a Font Awesome class shown above the name
 [menus]
   [[menus.main]]
     name = "SWE"
     pageRef = "/swe"
+    params = { icon = "fa-solid fa-briefcase" }
     weight = 10
   [[menus.main]]
     name = "Study"
     pageRef = "/study"
+    params = { icon = "fa-solid fa-graduation-cap" }
     weight = 20
   [[menus.main]]
     name = "Projects"
     pageRef = "/projects"
+    params = { icon = "fa-solid fa-code" }
     weight = 30
   [[menus.main]]
     name = "Gallery"
     pageRef = "/gallery"
+    params = { icon = "fa-solid fa-image" }
     weight = 40
   [[menus.main]]
     name = "Cooking"
     pageRef = "/cooking"
+    params = { icon = "fa-solid fa-utensils" }
     weight = 50
   [[menus.main]]
     name = "Gym"
     pageRef = "/gym"
+    params = { icon = "fa-solid fa-dumbbell" }
     weight = 60
   [[menus.main]]
     name = "Blog"
     pageRef = "/blog"
+    params = { icon = "fa-solid fa-pen-nib" }
     weight = 70
   [[menus.main]]
     name = "Startups"
     pageRef = "/startups"
+    params = { icon = "fa-solid fa-rocket" }
     weight = 80
 
 [markup.goldmark.renderer]

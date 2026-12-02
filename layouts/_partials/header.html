@@ -1,11 +1,17 @@
 {{ $current := . }}
 <nav class="nav">
-  <a class="home" href="{{ "/" | relURL }}">Home</a>
+  <a class="home{{ if .IsHome }} active{{ end }}" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>
+  </a>
   <ul class="menu">
-      {{ range site.Menus.main }}
-        {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
-        <li{{ if $active }} class="active"{{ end }}><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
-      {{ end }}
-    </ul>
+    {{ range site.Menus.main }}
+      {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+      <li{{ if $active }} class="active"{{ end }}>
+        <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>
+          {{ with .Params.icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}<span>{{ .Name }}</span>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
   <button class="mode" id="modeBtn" type="button" aria-label="Switch to night mode" title="Switch to night mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
 </nav>

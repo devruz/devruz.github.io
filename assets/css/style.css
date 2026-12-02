@@ -51,10 +51,19 @@ main { flex: 1; }
 .nav {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem 1.5rem;
 }
-.home { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem 1.4rem; font-size: 1rem; }
-.nav li a { text-decoration: none; }
-.nav li.active { font-weight: 600; border-bottom: 2px solid var(--accent); }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem 1.6rem; }
+/* Menu items: icon above the name (Home too) */
+.home, .nav li a {
+  display: inline-flex; flex-direction: column; align-items: center; gap: .3rem;
+  text-decoration: none; font-size: .85rem; line-height: 1.2;
+  transition: color .15s;
+}
+.home i, .nav li a i { font-size: 1.2rem; height: 1.2rem; }
+.home { font-weight: 700; justify-self: start; }
+.home:hover, .nav li a:hover { color: var(--accent); }
+/* Current page: blue icon + underlined name */
+.home.active i, .nav li.active a i { color: var(--accent); }
+.home.active span, .nav li.active a span { font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 1px; }
 .mode {
   width: 2.6rem; height: 2.6rem; padding: 0; display: inline-grid; place-items: center;
   font-size: 1.1rem; cursor: pointer; border-radius: 50%;
