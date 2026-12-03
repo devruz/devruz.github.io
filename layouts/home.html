@@ -20,7 +20,9 @@
       {{ end }}
     </div>
     {{ with site.Params.resume }}
-      <a class="btn" href="{{ . | relURL }}" download>Download resume</a>
+      <a class="btn btn-resume" href="{{ . | relURL }}" download title="Download resume">
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>Resume</span>
+      </a>
     {{ end }}
   </section>
 
