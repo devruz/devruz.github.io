@@ -21,7 +21,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   photo = "/images/me.jpg"
   # Put your resume PDF in static/ and write its path here, e.g. "/resume.pdf"
   # The "Download resume" button appears once this is filled in.
-  resume = ""
+  resume = "/resume.pdf"
 
   # Profile links on the home page. A link is hidden while its url is empty.
   # icon = a Font Awesome class (find more at fontawesome.com/search?ic=free). Without an icon, the name is shown.
