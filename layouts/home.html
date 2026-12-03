@@ -18,12 +18,10 @@
           {{ end }}
         {{ end }}
       {{ end }}
+      {{ with site.Params.resume }}
+        <a class="icon-link" href="{{ . | relURL }}" download aria-label="Download resume" title="Download resume"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></a>
+      {{ end }}
     </div>
-    {{ with site.Params.resume }}
-      <a class="btn btn-resume" href="{{ . | relURL }}" download title="Download resume">
-        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span>Resume</span>
-      </a>
-    {{ end }}
   </section>
 
   <section class="side" aria-label="Latest">
