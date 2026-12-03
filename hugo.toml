@@ -12,7 +12,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   googleVerification = "lwn9VCWIcmrNKcRwhwbl6I1_ZWIdJazZsEuDiXWHSEk"
   name = "Behruz Rahmatjonov"
   initial = "B"
-  about = "Java and Spring Boot backend developer in training, studying at Inha University in Tashkent. I build things, lift heavy and cook on weekends."
+  about = "Java backend developer studying at Inha University in Tashkent. I share my insights on software engineering and data structures through blog posts on my website. Outside of tech, I build things, lift heavy, and cook on weekends."
   # Topics you work with: Google reads these as "this person knows about…"
   skills = ["Java", "Spring Boot", "Spring", "Backend development", "REST APIs", "Software engineering"]
   # Your university, shown to Google as your school
