@@ -10,6 +10,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   tagline = "Java & Spring Boot backend developer"
   # Google Search Console verification code: paste only the content="..." value here
   googleVerification = "lwn9VCWIcmrNKcRwhwbl6I1_ZWIdJazZsEuDiXWHSEk"
+  # Umami visitor stats (cloud.umami.is). Remove this line to turn tracking off.
+  umamiId = "89f1634a-de75-4912-834e-dbafdc3cc393"
   name = "Behruz Rahmatjonov"
   initial = "B"
   about = "Java backend developer studying at Inha University in Tashkent. I build things, lift heavy and cook on weekends."
